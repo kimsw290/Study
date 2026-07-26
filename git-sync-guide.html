@@ -1,0 +1,504 @@
+<style>
+  :root {
+    --bg: #F4F6F8;
+    --surface: #FFFFFF;
+    --surface-2: #EAEFF4;
+    --ink: #16233B;
+    --ink-muted: #52627A;
+    --accent: #1D4E89;
+    --accent-soft: rgba(29, 78, 137, 0.10);
+    --stamp: #B23A2E;
+    --stamp-soft: rgba(178, 58, 46, 0.08);
+    --line: rgba(29, 78, 137, 0.18);
+    --console-bg: #0E1D30;
+    --console-ink: #CFEFF7;
+    --console-muted: #6F93AA;
+    --console-accent: #7FD1E0;
+    --font-body: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, "SF Mono", Menlo, monospace;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0E1B2E;
+    --surface: #142A44;
+    --surface-2: #0F2036;
+    --ink: #E7EEF5;
+    --ink-muted: #A9BBD1;
+    --accent: #7FD1E0;
+    --accent-soft: rgba(127, 209, 224, 0.12);
+    --stamp: #E2685A;
+    --stamp-soft: rgba(226, 104, 90, 0.14);
+    --line: rgba(230, 240, 250, 0.14);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E1B2E;
+      --surface: #142A44;
+      --surface-2: #0F2036;
+      --ink: #E7EEF5;
+      --ink-muted: #A9BBD1;
+      --accent: #7FD1E0;
+      --accent-soft: rgba(127, 209, 224, 0.12);
+      --stamp: #E2685A;
+      --stamp-soft: rgba(226, 104, 90, 0.14);
+      --line: rgba(230, 240, 250, 0.14);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 6rem;
+  }
+
+  /* ---------- Header ---------- */
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 1.6em;
+    height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    line-height: 1.25;
+    margin: 0.7rem 0 0.6rem;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .lede {
+    color: var(--ink-muted);
+    font-size: 1.02rem;
+    max-width: 58ch;
+    margin: 0 0 2.2rem;
+  }
+
+  .repo-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 0.5rem 0.85rem;
+    margin-bottom: 3rem;
+  }
+
+  .repo-chip span:first-child { color: var(--ink-muted); }
+
+  /* ---------- Schematic diagram ---------- */
+
+  .schematic {
+    background: var(--console-bg);
+    border: 1px solid var(--line);
+    padding: 1.6rem 1.2rem 1.2rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .schematic-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--console-muted);
+    margin: 0 0 0.9rem;
+  }
+
+  .schematic svg { display: block; width: 100%; height: auto; }
+
+  /* ---------- Sheets (major sections) ---------- */
+
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 2.2rem 2rem 2.4rem;
+    margin-bottom: 2.6rem;
+  }
+
+  .sheet::before, .sheet::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--accent);
+    opacity: 0.55;
+  }
+  .sheet::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .sheet::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+  .sheet-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .sheet-head h2 {
+    font-size: 1.28rem;
+    margin: 0;
+    letter-spacing: -0.005em;
+  }
+
+  .sheet-no {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 2.4rem 1fr;
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  .step:last-child { margin-bottom: 0; }
+
+  .step-no {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--accent);
+    padding-top: 0.15rem;
+  }
+
+  .step-title {
+    font-weight: 600;
+    margin: 0 0 0.45rem;
+    font-size: 1rem;
+  }
+
+  .step p {
+    margin: 0 0 0.6rem;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  pre {
+    margin: 0;
+    background: var(--console-bg);
+    color: var(--console-ink);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    line-height: 1.65;
+    padding: 0.9rem 1.1rem;
+    overflow-x: auto;
+    border-left: 3px solid var(--console-accent);
+  }
+
+  pre .c { color: var(--console-muted); }
+
+  code.inline {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--accent-soft);
+    padding: 0.1em 0.4em;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+
+  @media (max-width: 560px) {
+    .split { grid-template-columns: 1fr; }
+    .sheet { padding: 1.6rem 1.3rem 1.8rem; }
+  }
+
+  .os-tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--console-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  /* ---------- Callouts ---------- */
+
+  .stamp-note {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.8rem;
+    align-items: start;
+    background: var(--stamp-soft);
+    border: 1px solid var(--stamp);
+    padding: 0.9rem 1.1rem;
+    margin-top: 1.4rem;
+  }
+
+  .stamp-mark {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    color: var(--stamp);
+    border: 1px solid var(--stamp);
+    padding: 0.2rem 0.4rem;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  .stamp-note p { margin: 0; font-size: 0.92rem; color: var(--ink); }
+  .stamp-note strong { color: var(--stamp); }
+
+  /* ---------- Checklist / routine ---------- */
+
+  .routine {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .routine-row {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+    align-items: center;
+    background: var(--surface-2);
+    padding: 0.9rem 1.1rem;
+  }
+
+  .routine-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .routine-row code {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet, .schematic, .repo-chip { animation: rise 0.5s ease both; }
+    .sheet:nth-of-type(2) { animation-delay: 0.05s; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="page">
+
+  <p class="eyebrow">Dev Environment Sync Guide</p>
+  <h1>내 코드를 다른 PC로 옮기는 법<br>— GitHub를 경유하는 개발환경 동기화</h1>
+  <p class="lede">
+    로컬 PC에서 작업한 프로젝트를 GitHub에 올리고, 다른 PC에서 그대로 내려받아
+    개발을 이어가기까지의 전 과정을 정리했습니다. 실제로 사용한 명령어 그대로입니다.
+  </p>
+  <div class="repo-chip"><span>repo</span><span>github.com/kimsw290/antigravity</span></div>
+
+  <div class="schematic">
+    <p class="schematic-label">Fig. 1 — 데이터 흐름 개요</p>
+    <svg viewBox="0 0 880 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PC A에서 GitHub로 push, GitHub에서 PC B로 clone되는 흐름도">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#7FD1E0"></path>
+        </marker>
+      </defs>
+
+      <!-- PC A -->
+      <rect x="20" y="70" width="150" height="80" fill="none" stroke="#7FD1E0" stroke-width="1.5"></rect>
+      <text x="95" y="105" text-anchor="middle" fill="#CFEFF7" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600">PC A</text>
+      <text x="95" y="124" text-anchor="middle" fill="#6F93AA" font-family="ui-monospace, Consolas, monospace" font-size="10">기존 로컬 프로젝트</text>
+
+      <!-- GitHub hub -->
+      <rect x="365" y="55" width="150" height="110" fill="none" stroke="#7FD1E0" stroke-width="1.5" stroke-dasharray="3 3"></rect>
+      <text x="440" y="100" text-anchor="middle" fill="#CFEFF7" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600">GitHub</text>
+      <text x="440" y="119" text-anchor="middle" fill="#6F93AA" font-family="ui-monospace, Consolas, monospace" font-size="10">kimsw290/antigravity</text>
+      <text x="440" y="138" text-anchor="middle" fill="#6F93AA" font-family="ui-monospace, Consolas, monospace" font-size="10">(원격 저장소)</text>
+
+      <!-- PC B -->
+      <rect x="710" y="70" width="150" height="80" fill="none" stroke="#7FD1E0" stroke-width="1.5"></rect>
+      <text x="785" y="105" text-anchor="middle" fill="#CFEFF7" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600">PC B</text>
+      <text x="785" y="124" text-anchor="middle" fill="#6F93AA" font-family="ui-monospace, Consolas, monospace" font-size="10">새로 구성할 PC</text>
+
+      <!-- arrows -->
+      <line x1="172" y1="110" x2="361" y2="110" stroke="#7FD1E0" stroke-width="1.5" marker-end="url(#arrow)"></line>
+      <text x="266" y="98" text-anchor="middle" fill="#7FD1E0" font-family="ui-monospace, Consolas, monospace" font-size="10.5">git push</text>
+
+      <line x1="519" y1="110" x2="706" y2="110" stroke="#7FD1E0" stroke-width="1.5" marker-end="url(#arrow)"></line>
+      <text x="612" y="98" text-anchor="middle" fill="#7FD1E0" font-family="ui-monospace, Consolas, monospace" font-size="10.5">git clone</text>
+    </svg>
+  </div>
+
+  <!-- SHEET 01 -->
+  <section class="sheet">
+    <div class="sheet-head">
+      <h2>도면 01 — 로컬 → GitHub 업로드</h2>
+      <span class="sheet-no">이미 완료한 작업 · 복습용</span>
+    </div>
+
+    <div class="step">
+      <span class="step-no">01</span>
+      <div>
+        <p class="step-title">저장소 초기화 및 브랜치 설정</p>
+        <pre>git init
+git branch -m main</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-no">02</span>
+      <div>
+        <p class="step-title">전체 파일 스테이징 후 커밋</p>
+        <p><code class="inline">.gitignore</code>에 등록된 파일은 자동으로 제외됩니다.</p>
+        <pre>git add -A
+git commit -m "Initial commit"</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-no">03</span>
+      <div>
+        <p class="step-title">GitHub 원격 저장소 연결 및 강제 push</p>
+        <pre>git remote add origin https://github.com/kimsw290/antigravity.git
+git push --force -u origin main</pre>
+        <div class="stamp-note">
+          <span class="stamp-mark">주의</span>
+          <p><strong>--force</strong>는 원격에 있던 기존 커밋 기록을 되돌릴 수 없이 덮어씁니다.
+          기존 내용을 버려도 되는 경우에만 사용하세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHEET 02 -->
+  <section class="sheet">
+    <div class="sheet-head">
+      <h2>도면 02 — 새 PC에서 개발환경 구성</h2>
+      <span class="sheet-no">오늘의 핵심 작업</span>
+    </div>
+
+    <div class="step">
+      <span class="step-no">01</span>
+      <div>
+        <p class="step-title">저장소 클론</p>
+        <pre>git clone https://github.com/kimsw290/antigravity.git
+cd antigravity</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-no">02</span>
+      <div>
+        <p class="step-title">가상환경 생성 및 활성화</p>
+        <p>Python 3.11 이상 권장.</p>
+        <pre>python -m venv .venv</pre>
+        <div class="split">
+          <div>
+            <p class="os-tag">Windows · PowerShell</p>
+            <pre>.venv\Scripts\Activate.ps1</pre>
+          </div>
+          <div>
+            <p class="os-tag">macOS / Linux</p>
+            <pre>source .venv/bin/activate</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-no">03</span>
+      <div>
+        <p class="step-title">패키지 설치</p>
+        <pre>pip install -r requirements.txt</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-no">04</span>
+      <div>
+        <p class="step-title">.env 파일 새로 생성</p>
+        <pre>copy .env.example .env<span class="c">   # Windows</span>
+cp .env.example .env<span class="c">    # macOS / Linux</span></pre>
+        <div class="stamp-note">
+          <span class="stamp-mark">필수 확인</span>
+          <p><strong>.env는 GitHub에 올라가지 않습니다.</strong> 클론만으로는 API 키가 따라오지 않으므로,
+          새 PC에서 <code class="inline">.env</code>를 직접 만들고 <code class="inline">GEMINI_API_KEY</code>를 다시 입력해야 합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-no">05</span>
+      <div>
+        <p class="step-title">키워드 작성 후 실행</p>
+        <p><code class="inline">keywords.txt</code>에 생성할 주제를 한 줄씩 작성한 뒤 실행합니다.</p>
+        <pre>python main.py</pre>
+        <p>결과물은 <code class="inline">output/</code> 폴더에 <code class="inline">YYYY-MM-DD_슬러그.html</code>로 저장됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTINE -->
+  <section class="sheet">
+    <div class="sheet-head">
+      <h2>두 대의 PC를 오갈 때</h2>
+      <span class="sheet-no">일상 루틴</span>
+    </div>
+    <p style="color:var(--ink-muted); margin-top:0;">
+      한 번 구성한 뒤에도, 두 PC를 번갈아 쓰려면 매번 아래 순서를 지켜야 충돌 없이 최신 상태를 유지할 수 있습니다.
+    </p>
+    <div class="routine">
+      <div class="routine-row">
+        <span class="routine-tag">작업 전</span>
+        <code>git pull</code>
+      </div>
+      <div class="routine-row">
+        <span class="routine-tag">작업 후</span>
+        <code>git add -A && git commit -m "메시지" && git push</code>
+      </div>
+    </div>
+  </section>
+
+  <footer>END OF DOCUMENT — antigravity / tistory auto post generator</footer>
+
+</div>
